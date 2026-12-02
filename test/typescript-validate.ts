@@ -38,7 +38,7 @@ export async function OctokitTest() {
       repo: "",
     },
   );
-  expect<number>(issues[0].id);
+  expect<number | bigint>(issues[0].id);
 
   const error = new RequestError("test", 123, {
     request: {
