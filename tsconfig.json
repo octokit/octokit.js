@@ -4,6 +4,8 @@
   "compilerOptions": {
     "esModuleInterop": true,
     "declaration": true,
+    "types": ["node"],
+    "rootDir": "src",
     "outDir": "pkg/dist-types",
     "emitDeclarationOnly": true,
     "sourceMap": true
