@@ -519,6 +519,29 @@ await octokit.request("POST /repos/{owner}/{repo}/issues", {
 
 The 1st argument is the REST API route as listed in GitHub's API documentation. The 2nd argument is an object with all parameters, independent of whether they are used in the path, query, or body.
 
+To save a [repository ZIP archive](https://docs.github.com/en/rest/repos/contents#download-a-repository-archive-zip) in Node.js, set `request.parseSuccessResponseBody` to `false`. This returns the response body in `data` as a readable stream instead of buffering the archive.
+
+```js
+import { createWriteStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
+import { Octokit } from "octokit";
+
+const octokit = new Octokit();
+const { data } = await octokit.request(
+  "GET /repos/{owner}/{repo}/zipball/{ref}",
+  {
+    owner: "octokit",
+    repo: "octokit.js",
+    ref: "main",
+    request: { parseSuccessResponseBody: false },
+  },
+);
+
+await pipeline(data, createWriteStream("octokit.zip", { flags: "wx" }));
+```
+
+The `wx` flag prevents an existing `octokit.zip` from being overwritten.
+
 #### Pagination
 
 All REST API endpoints that paginate return the first 30 items by default. If you want to retrieve all items, you can use the pagination API. The pagination API expects the REST API route as first argument, but you can also pass any of the `octokit.rest.*.list*` methods for convenience and better code readability.
